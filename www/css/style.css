@@ -1,0 +1,662 @@
+/* ==========================================
+   ATTENDANCE MANAGER
+   CREATIONS OF DEV
+========================================== */
+#attendanceTable th.student-column{
+
+    z-index:30;
+
+    background:#111827;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --bg:#0F172A;
+    --sidebar:#1E293B;
+    --card:#1E293B;
+    --primary:#3B82F6;
+    --success:#22C55E;
+    --danger:#EF4444;
+    --warning:#F59E0B;
+    --text:#F8FAFC;
+    --text2:#CBD5E1;
+    --border:#334155;
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+
+}
+
+.app{
+
+    display:flex;
+    min-height:100vh;
+
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+
+    width:250px;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.logo{
+
+    padding:30px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+
+}
+
+.logo h2{
+
+    color:var(--primary);
+    font-size:30px;
+
+}
+
+.logo p{
+
+    color:var(--text2);
+
+}
+
+nav{
+
+    padding:20px;
+
+}
+
+.nav-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:12px;
+
+    background:transparent;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:.25s;
+
+    font-size:15px;
+
+}
+
+.nav-btn:hover{
+
+    background:var(--primary);
+
+}
+
+.nav-btn.active{
+
+    background:var(--primary);
+
+}
+
+/* ================= Content ================= */
+
+.content{
+
+    flex:1;
+
+    padding:30px;
+
+    overflow:auto;
+
+}
+
+/* ================= Header ================= */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+header h1{
+
+    font-size:34px;
+
+}
+
+.session-box{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.session-box input{
+
+    width:260px;
+
+    padding:12px;
+
+    background:#111827;
+
+    color:white;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+
+}
+
+.session-box button{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    cursor:pointer;
+
+}
+
+/* ================= Pages ================= */
+
+.page{
+
+    display:none;
+
+}
+
+.active-page{
+
+    display:block;
+
+}
+
+/* ================= Cards ================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border-radius:15px;
+
+    padding:25px;
+
+    border:1px solid var(--border);
+
+}
+
+.card h3{
+
+    color:var(--text2);
+
+    margin-bottom:15px;
+
+}
+
+.card h1{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+}
+
+.card h2{
+
+    font-size:26px;
+
+}
+
+/* ================= Toolbar ================= */
+
+.toolbar{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.toolbar input,
+.toolbar select{
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:#111827;
+
+    color:white;
+
+    outline:none;
+
+}
+
+.toolbar button{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    cursor:pointer;
+
+}
+
+/* ================= Search ================= */
+
+#searchStudent{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:#111827;
+
+    color:white;
+
+    outline:none;
+
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+thead{
+    background:#111827;
+}
+
+th{
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    color:#fff;
+    font-weight:600;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid var(--border);
+}
+
+tbody tr:hover{
+    background:#253246;
+}
+
+/* ==========================================
+   STUDENT BUTTONS
+========================================== */
+
+.edit-btn,
+.delete-btn{
+
+    border:none;
+    cursor:pointer;
+    padding:8px 12px;
+    border-radius:8px;
+    color:white;
+    font-size:14px;
+
+}
+
+.edit-btn{
+
+    background:var(--primary);
+
+}
+
+.delete-btn{
+
+    background:var(--danger);
+
+}
+
+/* ==========================================
+   ATTENDANCE
+========================================== */
+
+.attendance-wrapper{
+
+    overflow:auto;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+}
+
+#attendanceTable{
+
+    min-width:max-content;
+
+}
+
+#attendanceTable th{
+
+    text-align:center;
+
+    white-space:nowrap;
+
+}
+
+#attendanceTable td{
+
+    width:42px;
+
+    height:42px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:.2s;
+
+}
+
+#attendanceTable td:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* Sticky Student Column */
+
+.student-column{
+
+    position: sticky;
+
+    left: 0;
+
+    min-width: 220px;
+
+    background: #1E293B;
+
+    z-index: 15;
+
+    font-weight: 600;
+
+    text-align: left !important;
+
+    box-shadow: 2px 0 5px rgba(0,0,0,.25);
+
+}
+
+/* Attendance Colors */
+
+.present{
+
+    background:#22C55E;
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+.absent{
+
+    background:#EF4444;
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+.leave{
+
+    background:#F59E0B;
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================
+   REPORTS
+========================================== */
+
+#reportTable td{
+
+    text-align:center;
+
+}
+
+#reportTable td:first-child{
+
+    text-align:left;
+
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+
+    height:45px;
+
+    background:#1E293B;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#CBD5E1;
+
+    border-top:1px solid var(--border);
+
+    letter-spacing:1px;
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0F172A;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#3B82F6;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#2563EB;
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:1000px){
+
+    .app{
+
+        flex-direction:column;
+
+    }
+
+    .sidebar{
+
+        width:100%;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    header{
+
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+
+    }
+
+    .session-box{
+
+        width:100%;
+        flex-direction:column;
+
+    }
+
+    .session-box input{
+
+        width:100%;
+
+    }
+
+}
+
+/* ==========================
+   Sticky Attendance Header
+========================== */
+
+#attendanceTable thead th{
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 20;
+
+    background: #111827;
+
+}
+
+.day-number{
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.day-name{
+
+    font-size:11px;
+
+    color:#94A3B8;
+
+    margin-top:2px;
+
+}
+
+
+.branding{
+    text-align:center;
+    padding:15px;
+    border-top:1px solid var(--border);
+}
+
+.branding h3{
+    color:#3B82F6;
+    margin:0;
+    font-size:18px;
+}
+
+.branding p{
+    margin-top:5px;
+    color:#94A3B8;
+    font-size:13px;
+    letter-spacing:1px;
+}

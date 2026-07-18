@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>Attendance</h2>
+            <p>Manager</p>
+
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" data-page="dashboard">
+                🏠 Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="students">
+                👨‍🎓 Students
+            </button>
+
+            <button class="nav-btn" data-page="attendance">
+                📅 Attendance
+            </button>
+
+            <button class="nav-btn" data-page="reports">
+                📊 Reports
+            </button>
+
+            <button class="nav-btn" id="exportBtn">
+                📄 Export Excel
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="content">
+
+        <header>
+
+            <h1>Attendance Manager</h1>
+
+            <div class="session-box">
+
+                <input
+                    id="sessionInput"
+                    type="text"
+                    placeholder="Session Name">
+
+                <button id="saveSession">
+
+                    Save Session
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Total Students</h3>
+
+                    <h1 id="studentCount">0</h1>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Current Session</h3>
+
+                    <h2 id="currentSession">
+
+                        None
+
+                    </h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Current Month</h3>
+
+                    <h2 id="currentMonth">
+
+                        July
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENTS -->
+
+        <section id="students" class="page">
+
+            <div class="toolbar">
+
+                <input
+                    id="studentName"
+                    type="text"
+                    placeholder="Student Name">
+
+                <button id="addStudent">
+
+                    Add Student
+
+                </button>
+
+            </div>
+
+            <input
+                id="searchStudent"
+                type="text"
+                placeholder="Search Student...">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="studentTable">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ATTENDANCE -->
+
+        <section id="attendance" class="page">
+
+            <div class="toolbar">
+
+                <select id="monthSelect">
+
+                </select>
+
+                <select id="yearSelect">
+
+                </select>
+
+            </div>
+
+            <div class="attendance-wrapper">
+
+                <table id="attendanceTable">
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+
+        <section id="reports" class="page">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Student</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Leave</th>
+                    <th>%</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="reportTable">
+
+                </tbody>
+
+            </table>]
+
+            <div class="branding">
+    <h3>CREATIONS OF DEV</h3>
+    <p>MADE BY &lt;/DEVELOPER : DEV&gt;</p>
+</div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+
+CREATIONS OF DEV
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script src="js/storage.js"></script>
+<script src="js/students.js"></script>
+<script src="js/attendance.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

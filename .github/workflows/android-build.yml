@@ -30,8 +30,8 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Copy Web Assets
-        run: npx cap copy android
+     - name: Sync Capacitor
+  run: npx @capacitor/cli sync android
 
       - name: Build APK
         run: |
